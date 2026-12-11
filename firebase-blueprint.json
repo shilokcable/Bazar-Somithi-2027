@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "members": {
+      "title": "Member",
+      "description": "Somiti member details including serial number, name in Bengali, daily target, and phone",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sl": { "type": "number" },
+        "nameBn": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "shopNameBn": { "type": "string" },
+        "shopNumber": { "type": "string" },
+        "phone": { "type": "string" },
+        "dailyTarget": { "type": "number" },
+        "pin": { "type": "string" },
+        "joinedDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "inactive"] }
+      },
+      "required": ["id", "sl", "nameBn", "dailyTarget"]
+    },
+    "collections": {
+      "title": "CollectionRecord",
+      "description": "Daily installment collection records by collection officer",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "memberId": { "type": "string" },
+        "memberNameBn": { "type": "string" },
+        "shopNameBn": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "collectedAmount": { "type": "number" },
+        "collectorId": { "type": "string" },
+        "collectorName": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "isEdited": { "type": "boolean" },
+        "editNote": { "type": "string" }
+      },
+      "required": ["id", "date", "memberId", "collectedAmount"]
+    },
+    "loans": {
+      "title": "LoanRecord",
+      "description": "0% interest loan records issued strictly against deposited savings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "memberId": { "type": "string" },
+        "memberNameBn": { "type": "string" },
+        "loanAmount": { "type": "number" },
+        "disbursedDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "repaid"] },
+        "repaidAmount": { "type": "number" },
+        "approvedBy": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "memberId", "loanAmount", "status"]
+    },
+    "notices": {
+      "title": "NoticeConfig",
+      "description": "Urgent scrolling notices and announcement configuration",
+      "type": "object",
+      "properties": {
+        "urgentNoticeBn": { "type": "string" },
+        "urgentNoticeActive": { "type": "boolean" },
+        "showDuesNotice": { "type": "boolean" },
+        "lastUpdatedDate": { "type": "string" },
+        "scrollSpeed": { "type": "string", "enum": ["slow", "medium", "normal"] }
+      },
+      "required": ["urgentNoticeBn", "urgentNoticeActive"]
+    },
+    "archives": {
+      "title": "YearArchiveData",
+      "description": "Yearly closed financial archives preserving previous years collections, loans, offDays, and member snapshots",
+      "type": "object",
+      "properties": {
+        "year": { "type": "string" },
+        "archivedAt": { "type": "string" },
+        "archivedBy": { "type": "string" },
+        "totalDeposited": { "type": "number" },
+        "totalLoans": { "type": "number" },
+        "chunkCount": { "type": "number" }
+      },
+      "required": ["year", "archivedAt"]
+    }
+  },
+  "firestore": {
+    "/members/{memberId}": {
+      "schema": "members",
+      "description": "Collection of all registered somiti members"
+    },
+    "/collections/{collectionId}": {
+      "schema": "collections",
+      "description": "Collection of all daily deposit receipts"
+    },
+    "/loans/{loanId}": {
+      "schema": "loans",
+      "description": "Internal 0% interest loan records"
+    },
+    "/notices/{noticeId}": {
+      "schema": "notices",
+      "description": "Global notices and announcements"
+    },
+    "/settings/{settingId}": {
+      "schema": "settings",
+      "description": "System flags, activeYear (settings/activeYear), initialization settings, offDays map (settings/offDays), evening finalSubmission status (settings/finalSubmission), and linked Google Sheet Web App config (settings/googleSheet)"
+    },
+    "/archives/{archiveId}": {
+      "schema": "archives",
+      "description": "Yearly archive snapshots and chunked collection records (/archives/{year}/chunks/{chunkId})"
+    }
+  }
+}

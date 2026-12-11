@@ -1,0 +1,8 @@
+{
+  "name": "Remix শিলক বাজার ব্যবসায়ী সমিতি-২০২৭",
+  "description": "শিলক বাজার ব্যবসায়ী সমিতি-২০২৭ এর ডিজিটাল সঞ্চয় ও ঋণ ব্যবস্থাপনা প্ল্যাটফর্ম - এডমিন, কালেকশন ম্যান ও সদস্য প্যানেল, দৈনিক জমার হিসাব, বকেয়া নোটিশ এবং স্টেটমেন্ট।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

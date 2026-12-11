@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Health check test path
+    match /test/{docId} {
+      allow read, write: if true;
+    }
+
+    // Members collection
+    match /members/{memberId} {
+      allow read, write: if true;
+    }
+
+    // Daily collection logs
+    match /collections/{collectionId} {
+      allow read, write: if true;
+    }
+
+    // 0% interest loan records
+    match /loans/{loanId} {
+      allow read, write: if true;
+    }
+
+    // Settings and system config
+    match /settings/{settingId} {
+      allow read, write: if true;
+    }
+
+    // Notices and announcements
+    match /notices/{noticeId} {
+      allow read, write: if true;
+    }
+
+    // Yearly financial archives and chunked collection snapshots
+    match /archives/{archiveId} {
+      allow read, write: if true;
+
+      match /chunks/{chunkId} {
+        allow read, write: if true;
+      }
+    }
+  }
+}

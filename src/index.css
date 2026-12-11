@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    font-feature-settings: "tnum" on, "lnum" on;
+  }
+
+  h1, h2, .font-display-bn {
+    font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #065f46;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 65s linear infinite;
+  }
+  .animate-marquee-slow {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 95s linear infinite;
+  }
+  .animate-marquee-medium {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 75s linear infinite;
+  }
+  .animate-marquee-extra-slow {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 130s linear infinite;
+  }
+  .animate-marquee-normal {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 55s linear infinite;
+  }
+  .animate-marquee:hover,
+  .animate-marquee-slow:hover,
+  .animate-marquee-medium:hover,
+  .animate-marquee-extra-slow:hover,
+  .animate-marquee-normal:hover {
+    animation-play-state: paused;
+  }
+}
+
+@media print {
+  /* Hide non-printable app UI elements like navigation, modals, buttons */
+  .no-print, nav, header, aside, .floating-actions, button, footer {
+    display: none !important;
+  }
+  body, html {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  main {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-area {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .page-break {
+    page-break-after: always;
+  }
+}
